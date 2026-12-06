@@ -1,0 +1,45 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+      - id: check-added-large-files
+      - id: check-merge-conflict
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      # User data (exam questions, templates, generated papers, images, history)
+      # must never reach this public repository. Synthetic test data belongs in
+      # tests/fixtures/, project images in assets/ or src/exam_generator/resources/.
+      - id: forbid-user-data
+        name: forbid committing user data (exams, templates, outputs)
+        entry: "User data must never be committed - see CLAUDE.md / SECURITY.md"
+        language: fail
+        files: '(?i)(\.(docx?|pdf|odt|heic|heif|jpe?g|png|webp|bmp|tiff?)$)|((^|/)(questions[^/]*|history|export_settings)\.json$)'
+        exclude: '^(assets/|src/exam_generator/resources/|tests/fixtures/)'
+
+      # Run the remaining gates (strict types, dead code) through the project venv so
+      # a commit can never land with type errors or dead code — CI just double-checks.
+      - id: mypy
+        name: mypy (strict)
+        entry: .venv/bin/python -m mypy src tests scripts
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: vulture
+        name: vulture (dead code)
+        entry: .venv/bin/python -m vulture
+        language: system
+        pass_filenames: false
+        always_run: true

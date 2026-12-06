@@ -1,0 +1,32 @@
+# Virtual environment (symlink to an external venv, see scripts/setup-venv.sh)
+.venv
+venv/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.spec
+
+# Tooling caches
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Editors & OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# User data must NEVER be committed (question banks, exam templates, generated
+# papers, images, history). It lives in a user-chosen workspace outside the repo;
+# these entries are a safety net for a workspace accidentally created in here.
+/data/
+/workspace/
