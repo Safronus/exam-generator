@@ -32,13 +32,18 @@ Checkpoint file for resuming work in a new session. Update it at the end of ever
     CI + CodeQL green on `main` (commit `bba5303`; the audit job upgrades the runner's
     stale setuptools before `pip-audit`).
 
+  - Dependabot PRs #1 (`actions/setup-python` v7) and #2 (12 dependency floors raised,
+    e.g. `PySide6>=6.12.1`, `mypy>=2.4.1`) rebased, green and squash-merged.
+  - Roadmap issues #3–#7 created for phases 2–6.
+
 ## In progress
 
-- Dependabot PRs #1 (`actions/setup-python` v6 → v7) and #2 (12 Python dependency
-  floors raised, e.g. `PySide6>=6.12.1`) were opened against the pre-fix commit; their
-  only failing check is the old audit job. Waiting for the maintainer's decision.
+- Nothing — waiting for the next instruction from the maintainer (phase 2 = issue #3).
 
 ## Next phases (proposed order — confirm details with the maintainer first)
+
+Tracked as GitHub issues: phase 2 = #3, phase 3 = #4, phase 4 = #5, phase 5 = #6,
+phase 6 = #7 (label `enhancement`).
 
 2. **Core: model + storage** — dataclasses, schema v2 with `schema_version`, migration
    from legacy v1 (both trash path keys, missing titles, string funny answers, absolute →
@@ -69,6 +74,8 @@ Checkpoint file for resuming work in a new session. Update it at the end of ever
 | User data | user-chosen **workspace folder** (can be the legacy `data/`), paths stored relative to it |
 | Languages | UI Czech (centralised strings); code, docs and commits English |
 | Python | ≥ 3.11 supported, development venv on 3.13 |
+| Releases | no release of the bare skeleton; the **first release is the first usable version** |
+| Roadmap | phases tracked as GitHub issues #3–#7 plus this file |
 
 ## Open questions (ask at the start of the relevant phase)
 
@@ -80,4 +87,3 @@ Checkpoint file for resuming work in a new session. Update it at the end of ever
 - Control hash: keep a random token, or a verifiable digest of the paper content per variant?
 - Rich text storage: keep verbose Qt HTML or normalise to a small HTML subset?
 - Startup DB dialog: replace by *File → Open workspace / recent workspaces*?
-- Release `v0.1.0` of the skeleton now, or first release at the first usable version?
