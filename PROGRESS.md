@@ -27,10 +27,16 @@ Checkpoint file for resuming work in a new session. Update it at the end of ever
     but **not yet verified** on a Windows machine.
   - CI (Linux/macOS/Windows), CodeQL, Dependabot, release workflow; docs
     (`README`, `ARCHITECTURE`, `DEVELOPMENT`, `CONTRIBUTING`, `SECURITY`, `CLAUDE.md`).
+  - Public repo https://github.com/Safronus/exam-generator created and configured
+    (topics, wiki/projects off, private vulnerability reporting on).
+    CI + CodeQL green on `main` (commit `bba5303`; the audit job upgrades the runner's
+    stale setuptools before `pip-audit`).
 
 ## In progress
 
-- Nothing — waiting for the next instruction from the maintainer.
+- Dependabot PRs #1 (`actions/setup-python` v6 → v7) and #2 (12 Python dependency
+  floors raised, e.g. `PySide6>=6.12.1`) were opened against the pre-fix commit; their
+  only failing check is the old audit job. Waiting for the maintainer's decision.
 
 ## Next phases (proposed order — confirm details with the maintainer first)
 
