@@ -1,0 +1,45 @@
+name: Bug report
+description: Something is broken
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        **Please never attach real exam questions, templates or generated papers.**
+        If a file is needed to reproduce the problem, create a minimal synthetic one.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Also tell us what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the question bank …
+        2. Export with template …
+        3. See error
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Exam Generator version
+      placeholder: "0.1.0 (Help → About, or exam-generator --version)"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: Operating system & how you run it
+      placeholder: "macOS 15.5 portable .app / Windows 11 portable / from source with Python 3.13"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log output
+      render: shell
